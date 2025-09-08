@@ -1,14 +1,26 @@
 package com.example.projectt.ui.components
 
 
+import android.R
+import android.inputmethodservice.Keyboard
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.*
+import androidx.compose.material3.AlertDialogDefaults.containerColor
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -16,6 +28,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.projectt.ui.theme.*
@@ -67,7 +83,7 @@ fun StatCard(
 fun SectionCard(
     title: String,
     modifier: Modifier = Modifier,
-    content: @Composable ColumnScope.() -> Unit
+    content: @Composable () -> Unit
 ) {
     Card(
         modifier = modifier,
@@ -280,4 +296,99 @@ fun SimpleChart(
             )
         }
     }
+}
+
+@Composable
+fun PrimaryButton(
+    text : String,
+    modifier: Modifier = Modifier,
+    enabled : Boolean = true,
+    loading : Boolean = false,
+    onClick: () -> Unit
+){
+    Button(
+        onClick = onClick,
+        enabled = enabled && !loading,
+        shape = PremiumShapes.large,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
+            disabledContentColor = CardOutline.copy(alpha = 0.4f)
+        ),
+        modifier = modifier.height(52.dp)
+    ) {
+        if (loading){
+            CircularProgressIndicator(
+                color = MaterialTheme.colorScheme.onPrimary,
+                strokeWidth = 2.dp,
+                modifier = Modifier.size(20.dp)
+            )
+        }else{
+            Text(text = text,
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold))
+        }
+    }
+}
+
+
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AuthTextField(
+    value: String,
+    onValueChange : (String)-> Unit,
+    label: String,
+    leadingIcon: @Composable (() -> Unit)? = null,
+    isPassword: Boolean = false,
+    imeAction: ImeAction = ImeAction.Next,
+    keyboardType: KeyboardType = KeyboardType.Text,
+    modifier: Modifier = Modifier,
+    error: String? = null
+){
+    var passwordVisible by remember { mutableStateOf(false) }
+    val colors = TextFieldDefaults.colors(
+        focusedTextColor = TextPrimary,
+        unfocusedTextColor = TextPrimary,
+        focusedLabelColor = TextSecondary,
+        unfocusedLabelColor = TextSecondary,
+        cursorColor = MaterialTheme.colorScheme.primary,
+        disabledIndicatorColor = CardOutline,
+        unfocusedIndicatorColor = CardOutline,
+        focusedIndicatorColor = MaterialTheme.colorScheme.primary,
+        focusedContainerColor = CardBackground,
+        unfocusedContainerColor = CardBackground,
+        disabledContainerColor = CardBackground
+    )
+
+    Column (modifier = modifier){
+        TextField(
+            value = value,
+            onValueChange = onValueChange,
+            label = {Text(label)},
+            leadingIcon = leadingIcon,
+            trailingIcon = if (isPassword) {
+                {
+                    IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                        Icon(
+                            imageVector = if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                            contentDescription = if (passwordVisible) "Hide password" else "Show password",
+                            tint = TextSecondary
+                        )
+                    }
+                }
+            }else null,
+            isError = error != null,
+            visualTransformation = if(isPassword && !passwordVisible) PasswordVisualTransformation() else VisualTransformation.None,
+            keyboardOptions = KeyboardOptions(keyboardType = keyboardType , imeAction = imeAction),
+            colors = colors,
+            singleLine = true,
+            shape = PremiumShapes.medium,
+            modifier = Modifier.fillMaxWidth()
+        )
+        if (error != null){
+            Spacer(Modifier.height(6.dp))
+            Text(text = "Error", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.labelSmall)
+        }
+    }
+
 }

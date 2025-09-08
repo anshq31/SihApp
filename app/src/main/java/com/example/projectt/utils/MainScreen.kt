@@ -14,5 +14,6 @@ enum class MainScreen(val icon: ImageVector, val label: String) {
     DASHBOARD(Icons.Default.Dashboard, "Dashboard"),
     HOTSPOT(Icons.Default.LocationOn, "Hotspots"),
     ALERTS(Icons.Default.Warning, "Alerts"),
-    ANALYTICS(Icons.Default.Analytics, "Analytics")
+//    ANALYTICS(Icons.Default.Analytics, "Analytics"),
+    SosScreen(Icons.Default.Warning, "SOS")
 }

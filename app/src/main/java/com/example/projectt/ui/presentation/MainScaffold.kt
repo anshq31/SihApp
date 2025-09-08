@@ -53,9 +53,18 @@ fun MainScaffold() {
                                 )
                             )
                         }
-                        else if(selectedScreen == MainScreen.ANALYTICS){
+//                        else if(selectedScreen == MainScreen.ANALYTICS){
+//                            Text(
+//                                text = "Analytics",
+//                                style = MaterialTheme.typography.headlineSmall.copy(
+//                                    color = if (isSystemInDarkTheme()) TextPrimary else TextPrimaryLight,
+//                                    fontWeight = FontWeight.Bold
+//                                )
+//                            )
+//                        }
+                        else if(selectedScreen == MainScreen.SosScreen){
                             Text(
-                                text = "Analytics",
+                                text = "SOS",
                                 style = MaterialTheme.typography.headlineSmall.copy(
                                     color = if (isSystemInDarkTheme()) TextPrimary else TextPrimaryLight,
                                     fontWeight = FontWeight.Bold
@@ -86,7 +95,8 @@ fun MainScaffold() {
                     MainScreen.DASHBOARD -> DashboardScreen()
                     MainScreen.HOTSPOT -> HotspotScreen()
                     MainScreen.ALERTS -> AlertScreen()
-                    MainScreen.ANALYTICS -> AnalyticsScreen()
+//                    MainScreen.ANALYTICS -> AnalyticsScreen()
+                    MainScreen.SosScreen -> SosScreen()
                 }
             }
         }

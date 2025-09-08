@@ -70,47 +70,54 @@ fun DashboardScreen() {
                 title = "Recent High-Priority Alerts",
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    AlertItem(
-                        title = "Tsunami",
-                        location = "Chennai Coast",
-                        time = "02:30 pm",
-                        description = "Massive waves hitting Chennai coast. Immediate evacuation required!",
-                        severity = "HIGH",
-                        confidence = "95%",
-                        accentColor = StatusHigh
-                    )
+                Box(modifier = Modifier.fillMaxWidth()){
+                    LazyColumn(
+                        modifier = Modifier
+                            .heightIn(max = 355.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        item {
+                            AlertItem(
+                                title = "Tsunami",
+                                location = "Chennai Coast",
+                                time = "02:30 pm",
+                                description = "Massive waves hitting Chennai coast. Immediate evacuation required!",
+                                severity = "HIGH",
+                                confidence = "95%",
+                                accentColor = StatusHigh
+                            )
 
-                    AlertItem(
-                        title = "Storm Surge",
-                        location = "Kochi Harbor",
-                        time = "12:45 pm",
-                        description = "Storm surge warning issued. All vessels return to port immediately",
-                        severity = "HIGH",
-                        confidence = "88%",
-                        accentColor = StatusHigh
-                    )
+                            AlertItem(
+                                title = "Storm Surge",
+                                location = "Kochi Harbor",
+                                time = "12:45 pm",
+                                description = "Storm surge warning issued. All vessels return to port immediately",
+                                severity = "HIGH",
+                                confidence = "88%",
+                                accentColor = StatusHigh
+                            )
 
-                    AlertItem(
-                        title = "High Waves",
-                        location = "Paradip Port",
-                        time = "11:20 am",
-                        description = "High waves making navigation dangerous",
-                        severity = "MEDIUM",
-                        confidence = "83%",
-                        accentColor = StatusMedium
-                    )
+                            AlertItem(
+                                title = "High Waves",
+                                location = "Paradip Port",
+                                time = "11:20 am",
+                                description = "High waves making navigation dangerous",
+                                severity = "MEDIUM",
+                                confidence = "83%",
+                                accentColor = StatusMedium
+                            )
+                        }
+                    }
                 }
             }
         }
 
-        item {
-            SectionCard(
-                title = "Hazard Types Distribution",
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                HazardTypeDonutChart()
-            }
-        }
+//        item {
+//            SectionCard(
+//                title = "Hazard Types Distribution",
+//                modifier = Modifier.fillMaxWidth()
+//            ) {
+//                HazardTypeDonutChart()
+//            }
+//        }
     }
 }
